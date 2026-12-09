@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'IRANYekanX';
+  src: url('/fonts/IRANYekanX-400.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANYekanX';
+  src: url('/fonts/IRANYekanX-500.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANYekanX';
+  src: url('/fonts/IRANYekanX-600.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANYekanX';
+  src: url('/fonts/IRANYekanX-700.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IRANYekanX';
+  src: url('/fonts/IRANYekanX-800.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-brand-primary: #38A169;
+  --color-brand-secondary: #805AD5;
+  --color-accent: #F6E05E;
+  --color-on-accent: #1A202C;
+  --color-success: #38A169;
+  --color-warning: #D97706;
+
+  --color-light-primary: #006A3E;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #D1FAE5;
+  --color-light-on-primary-container: #00391F;
+  --color-light-secondary: #6C45C0;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #EDE9FE;
+  --color-light-on-secondary-container: #3D0190;
+  --color-light-tertiary: #6B5F00;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FEF3C7;
+  --color-light-on-tertiary-container: #494000;
+  --color-light-surface: #F0FDF4;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F7FEF9;
+  --color-light-surface-container: #E6F7EC;
+  --color-light-surface-container-high: #DCFCE7;
+  --color-light-on-surface: #1A202C;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #CBD5E1;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEE2E2;
+  --color-light-on-error-container: #991B1B;
+
+  --color-dark-primary: #74DB9D;
+  --color-dark-on-primary: #00391F;
+  --color-dark-primary-container: #14532D;
+  --color-dark-on-primary-container: #D1FAE5;
+  --color-dark-secondary: #D1BCFF;
+  --color-dark-on-secondary: #3C0090;
+  --color-dark-secondary-container: #4C1D95;
+  --color-dark-on-secondary-container: #EDE9FE;
+  --color-dark-tertiary: #F6E05E;
+  --color-dark-on-tertiary: #201C00;
+  --color-dark-tertiary-container: #494000;
+  --color-dark-on-tertiary-container: #FEF3C7;
+  --color-dark-surface: #0F172A;
+  --color-dark-surface-container-lowest: #0A0E17;
+  --color-dark-surface-container-low: #161B22;
+  --color-dark-surface-container: #1E293B;
+  --color-dark-surface-container-high: #283548;
+  --color-dark-on-surface: #F0F6FC;
+  --color-dark-on-surface-variant: #94A3B8;
+  --color-dark-outline: #64748B;
+  --color-dark-outline-variant: #334155;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 16px;
+
+  --font-display: "IRANYekanX", "Vazirmatn", sans-serif;
+  --font-headline: "IRANYekanX", "Vazirmatn", sans-serif;
+  --font-title: "Plus Jakarta Sans", "IRANYekanX", "Vazirmatn", sans-serif;
+  --font-body: "IRANYekanX", "Vazirmatn", sans-serif;
+  --font-label: "IRANYekanX", "Vazirmatn", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 260ms;
+  --transition-duration-surface-exit: 160ms;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 36px;
+    line-height: 50px;
+    font-weight: 800;
+  }
+  .text-display-lg-mobile {
+    font-size: 28px;
+    line-height: 40px;
+    font-weight: 800;
+  }
+  .text-headline-lg {
+    font-size: 24px;
+    line-height: 36px;
+    font-weight: 700;
+  }
+  .text-headline-md {
+    font-size: 20px;
+    line-height: 30px;
+    font-weight: 700;
+  }
+  .text-headline-sm {
+    font-size: 17px;
+    line-height: 26px;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+  .text-body-lg {
+    font-size: 15px;
+    line-height: 26px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+  }
+  .text-label-md {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 500;
+  }
+  .text-label-sm {
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.splash-radial-bg {
+  background: radial-gradient(circle closest-side at 50% 50%, #D1FAE5 0%, #74DB9D 38%, #38A169 72%, #006A3E 100%, #00391F 145%);
+  background: radial-gradient(240px 240px at 50% 50%, #D1FAE5 0%, #74DB9D 35%, #38A169 70%, #006A3E 110%, #00391F 165%);
+}
+
+.logo-gold-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FB923C 52%, #F6E05E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes logoReveal {
+  0% { opacity: 0.25; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.logo-reveal {
+  animation: logoReveal 0.8s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes logoFadeIn {
+  0% { opacity: 0.25; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.logo-fade {
+  animation: logoFadeIn 0.8s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}

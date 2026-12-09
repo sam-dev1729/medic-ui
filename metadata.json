@@ -1,0 +1,6 @@
+{
+  "name": "MedicMetaVerse",
+  "description": "پلتفرم هوشمند تحلیل سلامت، دوقلوی دیجیتال زیستی، آزمایش‌های بالینی و تباریابی ژنتیکی — MedicMetaVerse Bio-Health & Genetics Analytics Platform",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
