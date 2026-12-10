@@ -200,7 +200,12 @@ interface AppContextValue {
   route: RouteId;
   routeParams: RouteParams;
   navigate: (to: RouteId, params?: RouteParams) => void;
+  replaceRoute: (to: RouteId, params?: RouteParams) => void;
   goBack: (fallback: RouteId) => void;
+  isAuthenticated: boolean;
+  loginSuccess: () => void;
+  logout: () => void;
+  enterAppFromSplash: () => void;
   theme: ThemeMode;
   setTheme: (mode: ThemeMode) => void;
   lang: Language;
@@ -245,9 +250,10 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [route, setRoute] = useState<RouteId>('home');
-  const [history, setHistory] = useState<RouteId[]>(['home']);
+  const [route, setRoute] = useState<RouteId>('splash-1');
+  const [history, setHistory] = useState<RouteId[]>(['splash-1']);
   const [routeParams, setRouteParams] = useState<RouteParams>({});
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => safeGet('mmv_authenticated', false));
 
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     const stored = safeGetStr('mmv_theme', 'light');
@@ -312,6 +318,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setRouteParams(params);
     setHistory((prev) => [...prev.slice(-15), to]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const replaceRoute = (to: RouteId, params: RouteParams = {}) => {
+    setRoute(to);
+    setRouteParams(params);
+    setHistory([to]);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const loginSuccess = () => {
+    setIsAuthenticated(true);
+    safeSet('mmv_authenticated', true);
+    replaceRoute('home');
+  };
+
+  const logout = () => {
+    setIsAuthenticated(false);
+    safeSet('mmv_authenticated', false);
+    replaceRoute('phone-login');
+  };
+
+  const enterAppFromSplash = () => {
+    replaceRoute(isAuthenticated ? 'home' : 'phone-login');
   };
 
   const goBack = (fallback: RouteId) => {
@@ -460,7 +489,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         route,
         routeParams,
         navigate,
+        replaceRoute,
         goBack,
+        isAuthenticated,
+        loginSuccess,
+        logout,
+        enterAppFromSplash,
         theme,
         setTheme,
         lang,

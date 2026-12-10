@@ -235,6 +235,25 @@
   animation: logoFadeIn 0.8s cubic-bezier(0.2, 0, 0, 1) both;
 }
 
+@keyframes screenEnter {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-screen-enter {
+  animation: screenEnter 0.24s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes splashProgress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.splash-progress-fill {
+  transform-origin: left center;
+  animation: splashProgress 2.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 5px;

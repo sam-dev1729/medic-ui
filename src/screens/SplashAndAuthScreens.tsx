@@ -4,17 +4,24 @@ import { ASSETS } from '../data/assets';
 import { SafeImage } from '../components/AppShell';
 
 export const SplashScreen1: React.FC = () => {
-  const { navigate, lang } = useApp();
+  const { replaceRoute, lang } = useApp();
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      replaceRoute('splash-2');
+    }, 2000);
+    return () => window.clearTimeout(timer);
+  }, [replaceRoute]);
 
   return (
-    <main className="splash-radial-bg min-h-screen w-full relative overflow-hidden flex flex-col items-center justify-center p-gutter-lg">
-      <button
-        type="button"
-        onClick={() => navigate('splash-2')}
-        aria-label={lang === 'en' ? 'Enter Splash Screen 2' : 'ورود به اسپلش دوم'}
-        className="logo-reveal flex flex-col items-center gap-3 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xl p-4 cursor-pointer group"
-      >
-        <svg className="w-16 h-16 drop-shadow-sm group-hover:scale-105 transition-transform" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <main
+      onClick={() => replaceRoute('splash-2')}
+      className="splash-radial-bg flex-1 w-full relative overflow-hidden flex flex-col items-center justify-between p-gutter-lg cursor-pointer select-none"
+    >
+      <span className="h-6" aria-hidden="true" />
+
+      <div className="logo-reveal flex flex-col items-center gap-3 text-center p-4">
+        <svg className="w-16 h-16 drop-shadow-sm" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="dnaGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FFFFFF" />
@@ -38,39 +45,49 @@ export const SplashScreen1: React.FC = () => {
           <strong className="font-extrabold">V</strong>
           <span className="font-normal">erse</span>
         </span>
-      </button>
+      </div>
 
-      <button
-        type="button"
-        onClick={() => navigate('splash-2')}
-        className="mt-10 px-5 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white font-label text-label-md hover:bg-white/25 transition-colors"
-      >
-        {lang === 'en' ? 'Continue' : lang === 'ar' ? 'متابعة' : 'ادامه'}
-      </button>
+      <div className="flex flex-col items-center gap-2 pb-4">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="w-2 h-2 rounded-full bg-white/90 animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-white/60 animate-pulse [animation-delay:200ms]" />
+          <span className="w-2 h-2 rounded-full bg-white/35 animate-pulse [animation-delay:400ms]" />
+        </div>
+        <span className="font-label text-label-sm text-white/75">
+          {lang === 'en' ? 'Digital Health Twin' : lang === 'ar' ? 'التوأم الصحي الرقمي' : 'همزاد دیجیتال سلامت شما'}
+        </span>
+      </div>
     </main>
   );
 };
 
 export const SplashScreen2: React.FC = () => {
-  const { navigate, lang } = useApp();
+  const { enterAppFromSplash, lang } = useApp();
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      enterAppFromSplash();
+    }, 2200);
+    return () => window.clearTimeout(timer);
+  }, [enterAppFromSplash]);
 
   return (
-    <main className="min-h-screen w-full relative overflow-hidden flex flex-col items-center justify-center p-gutter-lg bg-dark-surface text-light-on-primary">
+    <main
+      onClick={enterAppFromSplash}
+      className="flex-1 w-full relative overflow-hidden flex flex-col items-center justify-between p-gutter-lg bg-dark-surface text-light-on-primary cursor-pointer select-none"
+    >
       <SafeImage
         src={ASSETS.SPLASH_DNA_BG}
         alt="پس‌زمینه رشته DNA"
         className="absolute left-0 top-0 w-full h-full object-cover blur-[2px]"
         fallbackIcon="genetics"
       />
-      <div className="absolute left-0 top-0 w-full h-full bg-dark-surface/45" aria-hidden="true" />
+      <div className="absolute left-0 top-0 w-full h-full bg-dark-surface/50" aria-hidden="true" />
 
-      <button
-        type="button"
-        onClick={() => navigate('phone-login')}
-        aria-label={lang === 'en' ? 'Continue to Login' : 'ورود به صفحه ثبت‌نام و ورود'}
-        className="logo-fade relative z-10 flex flex-col items-center gap-3 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xl p-4 cursor-pointer group"
-      >
-        <svg className="w-14 h-14 text-light-on-primary group-hover:scale-105 transition-transform" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <span className="relative z-10 h-6" aria-hidden="true" />
+
+      <div className="logo-fade relative z-10 flex flex-col items-center gap-3 text-center p-4">
+        <svg className="w-14 h-14 text-light-on-primary" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <path d="M18 10C18 22 46 26 46 32C46 38 18 42 18 54" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
           <path d="M46 10C46 22 18 26 18 32C18 38 46 42 46 54" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
           <line x1="21" y1="16" x2="43" y2="16" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
@@ -86,21 +103,29 @@ export const SplashScreen2: React.FC = () => {
           <strong className="font-extrabold">V</strong>
           <span className="font-normal">erse</span>
         </span>
-      </button>
+        <p className="font-body text-body-sm text-white/80 max-w-[260px]">
+          {lang === 'en'
+            ? 'Precision genomics & proactive diagnostics'
+            : lang === 'ar'
+              ? 'علم الجينوم الدقيق والتشخيص الوقائي'
+              : 'پلتفرم هوشمند ژنومیک و پایش سلامت'}
+        </p>
+      </div>
 
-      <button
-        type="button"
-        onClick={() => navigate('phone-login')}
-        className="relative z-10 mt-10 px-6 py-2.5 rounded-full bg-brand-primary text-white font-label text-label-lg shadow-lg hover:opacity-95 transition-opacity"
-      >
-        {lang === 'en' ? 'Get Started' : lang === 'ar' ? 'ابدأ الآن' : 'شروع و ورود'}
-      </button>
+      <div className="relative z-10 w-full max-w-[200px] flex flex-col items-center gap-2 pb-4">
+        <div className="w-full h-1 rounded-full bg-white/20 overflow-hidden">
+          <div className="w-full h-full rounded-full bg-accent splash-progress-fill" />
+        </div>
+        <span className="font-label text-label-sm text-white/70">
+          {lang === 'en' ? 'Preparing your bio-twin...' : lang === 'ar' ? 'جاري تجهيز ملفك الحيوي...' : 'در حال آماده‌سازی همزاد زیستی...'}
+        </span>
+      </div>
     </main>
   );
 };
 
 export const PhoneLoginScreen: React.FC = () => {
-  const { navigate, theme, setTheme, lang, t, profile, updateProfile } = useApp();
+  const { loginSuccess, theme, setTheme, lang, setLang, t, profile, updateProfile } = useApp();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [phone, setPhone] = useState(profile.phone || '09123456789');
   const [dialCode, setDialCode] = useState(profile.dialCode || '+98');
@@ -160,11 +185,11 @@ export const PhoneLoginScreen: React.FC = () => {
       lastName: lastName.trim() || profile.lastName,
       gender,
     });
-    navigate('home');
+    loginSuccess();
   };
 
   return (
-    <main className="min-h-screen w-full flex flex-col justify-between p-gutter-md bg-light-surface dark:bg-dark-surface">
+    <main className="flex-1 w-full flex flex-col justify-between p-gutter-md bg-light-surface dark:bg-dark-surface">
       {/* Top Brand Header */}
       <header className="flex items-center justify-between pt-gutter-sm pb-gutter-md">
         <div className="flex flex-col">
@@ -180,13 +205,11 @@ export const PhoneLoginScreen: React.FC = () => {
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => navigate('splash-1')}
-            aria-label="Splash"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface"
+            onClick={() => setLang(lang === 'fa' ? 'en' : lang === 'en' ? 'ar' : 'fa')}
+            aria-label={t.langLabel}
+            className="inline-flex items-center justify-center px-2.5 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface"
           >
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              auto_awesome
-            </span>
+            {lang}
           </button>
           <button
             type="button"
@@ -262,7 +285,7 @@ export const PhoneLoginScreen: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => navigate('home')}
+              onClick={loginSuccess}
               className="min-h-12 px-4 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center gap-2 font-label text-label-md text-light-primary dark:text-dark-primary hover:border-brand-primary transition-colors"
             >
               <span className="material-symbols-outlined text-[18px]" aria-hidden="true">

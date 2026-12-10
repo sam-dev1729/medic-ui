@@ -51,7 +51,7 @@ export const PackageDetailScreen: React.FC = () => {
   const isBookmarked = bookmarkedPackageIds.includes('pkg-blood-urine');
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader
         title={t.pkgHeaderTitle}
         backTo="features"
@@ -252,7 +252,7 @@ export const InvoiceDiscountScreen: React.FC = () => {
         : `تایید و پرداخت (${formatCurrency(totalPayable, lang)})`;
 
   return (
-    <div className="min-h-screen flex flex-col pb-10">
+    <div className="flex-1 flex flex-col pb-10">
       <ContextualHeader
         title={t.invHeaderTitle}
         backTo="package-detail"
@@ -601,7 +601,7 @@ export const PaymentSuccessScreen: React.FC = () => {
   const { navigate, lang, lastOrderRef, lastOrderAmount } = useApp();
 
   return (
-    <main className="min-h-screen flex flex-col justify-between p-gutter-md bg-light-surface dark:bg-dark-surface">
+    <main className="flex-1 flex flex-col justify-between p-gutter-md bg-light-surface dark:bg-dark-surface">
       <div className="flex-1 flex flex-col items-center justify-center text-center gap-4">
         <div className="w-20 h-20 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary flex items-center justify-center shadow-sm">
           <span className="material-symbols-outlined text-[42px] material-icon-filled" aria-hidden="true">
@@ -664,7 +664,7 @@ export const PackageLockedScreen: React.FC = () => {
   const { navigate, lang } = useApp();
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader
         title={lang === 'en' ? 'Enterprise Plan Upgrade' : lang === 'ar' ? 'ترقية خطة المؤسسات' : 'ارتقاء به پلن Enterprise'}
         backTo="profile"

@@ -16,7 +16,7 @@ export const HomeScreen: React.FC = () => {
         : `سلام، ${greetingName} عزیز`;
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <TopAppHeader />
 
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
@@ -274,7 +274,7 @@ export const FeaturesPackagesScreen: React.FC = () => {
   const filtered = cards.filter((c) => cat === 'all' || c.category === cat);
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <TopAppHeader />
 
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">

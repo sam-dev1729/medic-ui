@@ -90,7 +90,7 @@ export const HealthReportScreen: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <TopAppHeader />
 
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
@@ -365,7 +365,7 @@ export const AncestryReportScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader
         title={t.ancestryHeaderTitle}
         backTo="health-report"
@@ -661,7 +661,7 @@ export const TotalReportScreen: React.FC = () => {
   const latest = labTests[0];
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader
         title={lang === 'en' ? 'Comprehensive Clinical Report' : lang === 'ar' ? 'التقرير السريري الشامل' : 'گزارش جامع بالینی'}
         backTo="health-report"
@@ -736,7 +736,7 @@ export const DiseaseRisksScreen: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader
         title={lang === 'en' ? 'Disease Risk Stratification' : lang === 'ar' ? 'تقييم مخاطر الأمراض' : 'تحلیل ریسک بیماری‌ها'}
         backTo="health-report"

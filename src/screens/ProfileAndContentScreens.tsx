@@ -5,7 +5,7 @@ import { ASSETS } from '../data/assets';
 import { formatCurrency, formatNumber } from '../data/i18n';
 
 export const ProfileScreen: React.FC = () => {
-  const { navigate, t, lang, profile, updateProfile, walletBalance, setSettingsOpen } = useApp();
+  const { navigate, logout, t, lang, profile, updateProfile, walletBalance, setSettingsOpen } = useApp();
   const [healthModalOpen, setHealthModalOpen] = useState(false);
 
   const fullName = `${profile.firstName} ${profile.lastName}`;
@@ -21,7 +21,7 @@ export const ProfileScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader
         title={t.profileHeaderTitle}
         backTo="home"
@@ -324,7 +324,7 @@ export const ProfileScreen: React.FC = () => {
           </div>
           <button
             type="button"
-            onClick={() => navigate('phone-login')}
+            onClick={logout}
             className="mt-1 py-2.5 rounded-lg bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-md flex items-center justify-center gap-1.5"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -413,7 +413,7 @@ export const NotificationsScreen: React.FC = () => {
   const filtered = notifications.filter((n) => filter === 'all' || n.category === filter);
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader
         title={t.notifHeaderTitle}
         backTo="home"
@@ -520,7 +520,7 @@ export const NotificationDetailScreen: React.FC = () => {
   const { navigate, t, lang } = useApp();
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader title={t.n1Title} backTo="notifications" />
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
         <section className="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm flex flex-col gap-3">
@@ -554,7 +554,7 @@ export const BlogArticleScreen: React.FC = () => {
   const { navigate, t, savedArticle, toggleSaveArticle } = useApp();
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader
         title={t.artHeaderTitle}
         backTo="home"
@@ -682,7 +682,7 @@ export const EditProfileScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader title={t.editProfileFullBtn} backTo="profile" />
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
         <section className="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm flex flex-col gap-3">
@@ -782,7 +782,7 @@ export const WalletTopupScreen: React.FC = () => {
   const presets = [500000, 1000000, 2000000, 5000000];
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader title={t.mWallet} backTo="profile" />
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
         <section className="rounded-xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary p-gutter-lg shadow-sm flex flex-col gap-1">
@@ -852,7 +852,7 @@ export const ReferralScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader title={t.mRefer} backTo="profile" />
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
         <section className="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm flex flex-col items-center text-center gap-3">
@@ -889,7 +889,7 @@ export const TransactionsScreen: React.FC = () => {
   const { transactions, lang, t } = useApp();
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader title={t.mTx} backTo="profile" />
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-3">
         {transactions.map((tx) => (
@@ -939,7 +939,7 @@ export const PackageHistoryScreen: React.FC = () => {
   const { purchasedPackages, lang, t } = useApp();
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader title={t.mPkgHist} backTo="profile" />
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-3">
         {purchasedPackages.map((pkg) => (
@@ -976,7 +976,7 @@ export const BankAccountScreen: React.FC = () => {
   const [saved, setSaved] = useState(false);
 
   return (
-    <div className="min-h-screen lg:min-h-[calc(100vh-2rem)] flex flex-col pb-3">
+    <div className="flex-1 flex flex-col pb-3">
       <ContextualHeader title={t.mBank} backTo="profile" />
       <main className="flex-1 px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
         <section className="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md shadow-sm flex flex-col gap-3">

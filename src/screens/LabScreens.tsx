@@ -11,7 +11,7 @@ export const LabTestsScreen: React.FC = () => {
   const headerTitle = routeParams.labLabel || t.labHeaderTitle;
 
   return (
-    <div className="min-h-screen flex flex-col relative">
+    <div className="flex-1 flex flex-col relative">
       <ContextualHeader title={headerTitle} backTo="features" />
 
       <main className="flex-1 px-gutter-md pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-md">
@@ -231,7 +231,7 @@ export const LabUploadConfirmScreen: React.FC = () => {
         : 'حجم: ۱.۴ مگابایت • آماده تحلیل هوشمند';
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex-1 flex flex-col">
       <ContextualHeader title={t.labConfirmHeader} backTo="lab-tests" />
 
       <main className="flex-1 px-gutter-md pt-gutter-md pb-gutter-lg flex flex-col justify-between gap-gutter-md">
@@ -361,7 +361,7 @@ export const LabExtractedScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex-1 flex flex-col">
       <ContextualHeader title={t.labExtractedHeader} backTo="lab-tests" />
 
       <main className="flex-1 px-gutter-md pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-md">

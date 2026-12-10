@@ -348,133 +348,16 @@ export const SupportModal: React.FC = () => {
   );
 };
 
-const DESKTOP_SCREENS: Array<{
-  groupFa: string;
-  groupEn: string;
-  groupAr: string;
-  items: Array<{ id: RouteId; icon: string; fa: string; en: string; ar: string }>;
-}> = [
-  {
-    groupFa: 'جریان اصلی',
-    groupEn: 'Core Navigation',
-    groupAr: 'التنقل الأساسي',
-    items: [
-      { id: 'home', icon: 'home', fa: 'صفحه اصلی', en: 'Home', ar: 'الرئيسية' },
-      { id: 'features', icon: 'medical_services', fa: 'امکانات و بسته‌ها', en: 'Features & Packages', ar: 'المزايا والباقات' },
-      { id: 'health-report', icon: 'monitoring', fa: 'کارنامه جامع زیستی', en: 'Bio-Health Report', ar: 'التقرير الحيوي' },
-      { id: 'profile', icon: 'person', fa: 'پروفایل و حساب', en: 'Profile & Account', ar: 'الملف الشخصي' },
-    ],
-  },
-  {
-    groupFa: 'آزمایشگاه و ژنتیک',
-    groupEn: 'Lab & Genomics',
-    groupAr: 'المختبر والجينوم',
-    items: [
-      { id: 'lab-tests', icon: 'biotech', fa: 'آزمایش‌های من و آپلود', en: 'My Lab Tests', ar: 'تحاليلي الطبية' },
-      { id: 'lab-upload-confirm', icon: 'cloud_upload', fa: 'تایید و آپلود فایل', en: 'Upload Confirm', ar: 'تأكيد الرفع' },
-      { id: 'lab-extracted', icon: 'fact_check', fa: 'پارامترهای استخراج‌شده', en: 'Extracted Params', ar: 'القيم المستخرجة' },
-      { id: 'ancestry-report', icon: 'public', fa: 'تباریابی ژنتیکی', en: 'Genetic Ancestry', ar: 'النسب الجيني' },
-    ],
-  },
-  {
-    groupFa: 'خرید، محتوا و ورود',
-    groupEn: 'Commerce & Auth',
-    groupAr: 'الباقات والدخول',
-    items: [
-      { id: 'package-detail', icon: 'science', fa: 'جزئیات بسته سلامت', en: 'Package Detail', ar: 'تفاصيل الباقة' },
-      { id: 'invoice-discount', icon: 'receipt_long', fa: 'کد تخفیف و فاکتور', en: 'Discount & Invoice', ar: 'الخصم والفاتورة' },
-      { id: 'notifications', icon: 'notifications', fa: 'اعلانات بالینی', en: 'Notifications', ar: 'الإشعارات' },
-      { id: 'blog-article', icon: 'article', fa: 'مقاله وبلاگ پزشکی', en: 'Medical Article', ar: 'المقال الطبي' },
-      { id: 'splash-1', icon: 'auto_awesome', fa: 'اسپلش اول', en: 'Splash 1', ar: 'شاشة البداية ١' },
-      { id: 'splash-2', icon: 'genetics', fa: 'اسپلش دوم', en: 'Splash 2', ar: 'شاشة البداية ٢' },
-      { id: 'phone-login', icon: 'login', fa: 'ورود و ثبت‌نام', en: 'Phone Auth (3-Step)', ar: 'تسجيل الدخول' },
-    ],
-  },
-];
-
 export const AppShellLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { route, navigate, lang, theme, setTheme, setLang, t } = useApp();
+  const { route } = useApp();
   const isFullScreenSplash = route === 'splash-1' || route === 'splash-2';
 
-  const getLabel = (item: { fa: string; en: string; ar: string }) =>
-    lang === 'en' ? item.en : lang === 'ar' ? item.ar : item.fa;
-
   return (
-    <div className="min-h-screen w-full bg-light-surface-container-low dark:bg-dark-surface-container-lowest lg:flex lg:justify-center lg:gap-6 lg:py-4 lg:px-6 transition-colors">
-      {/* Subtle Desktop Companion Navigation Rail (hidden on mobile/tablet) */}
-      <aside className="hidden lg:flex lg:w-64 xl:w-72 shrink-0 flex-col gap-3 sticky top-4 self-start max-h-[calc(100vh-2rem)] overflow-y-auto rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant p-4 shadow-sm">
-        <div className="flex items-center justify-between pb-2 border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
-              <span className="material-symbols-outlined text-[18px]">biotech</span>
-            </div>
-            <div className="flex flex-col">
-              <span dir="ltr" className="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">
-                Medic<span className="text-light-primary dark:text-dark-primary">Meta</span>
-                <span className="text-light-secondary dark:text-dark-secondary">Verse</span>
-              </span>
-              <span className="font-label text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                {t.brandSub}
-              </span>
-            </div>
-          </div>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label={t.themeLabel}
-              className="w-8 h-8 rounded-full border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface hover:border-brand-primary"
-            >
-              <span className="material-symbols-outlined text-[16px]">
-                {theme === 'dark' ? 'light_mode' : 'dark_mode'}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang(lang === 'fa' ? 'en' : lang === 'en' ? 'ar' : 'fa')}
-              aria-label={t.langLabel}
-              className="px-2 h-8 rounded-full border border-light-outline-variant dark:border-dark-outline-variant font-label text-[11px] uppercase text-light-on-surface dark:text-dark-on-surface hover:border-brand-primary"
-            >
-              {lang}
-            </button>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-3">
-          {DESKTOP_SCREENS.map((group) => (
-            <div key={group.groupEn} className="flex flex-col gap-1">
-              <span className="font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">
-                {lang === 'en' ? group.groupEn : lang === 'ar' ? group.groupAr : group.groupFa}
-              </span>
-              {group.items.map((item) => {
-                const active = route === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => navigate(item.id)}
-                    className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-start font-label text-label-md transition-colors ${
-                      active
-                        ? 'bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container'
-                        : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high'
-                    }`}
-                  >
-                    <span className={`material-symbols-outlined text-[18px] ${active ? 'material-icon-filled' : ''}`}>
-                      {item.icon}
-                    </span>
-                    <span className="truncate">{getLabel(item)}</span>
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </aside>
-
-      {/* Main Mobile-First Stitch App Canvas */}
+    <div className="min-h-screen w-full bg-light-surface-container-low dark:bg-dark-surface-container-lowest sm:bg-gradient-to-br sm:from-light-surface-container-low sm:via-light-surface sm:to-light-surface-container dark:sm:from-dark-surface-container-lowest dark:sm:via-dark-surface dark:sm:to-dark-surface-container sm:flex sm:items-start sm:justify-center sm:py-4 sm:px-4 transition-colors">
+      {/* Real Mobile-First WebApp Viewport */}
       <div
-        className={`w-full max-w-[390px] mx-auto lg:mx-0 min-h-screen lg:min-h-[calc(100vh-2rem)] relative overflow-x-clip flex flex-col lg:rounded-xl lg:border lg:border-light-outline-variant/80 lg:dark:border-dark-outline-variant lg:shadow-xl ${
-          isFullScreenSplash ? '' : 'bg-light-surface dark:bg-dark-surface'
+        className={`w-full max-w-[420px] mx-auto min-h-screen sm:min-h-[calc(100vh-2rem)] relative overflow-x-clip flex flex-col sm:rounded-2xl sm:border sm:border-light-outline-variant/70 sm:dark:border-dark-outline-variant/80 sm:shadow-2xl ${
+          isFullScreenSplash ? 'bg-dark-surface' : 'bg-light-surface dark:bg-dark-surface'
         }`}
       >
         {children}
